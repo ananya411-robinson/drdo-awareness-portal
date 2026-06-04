@@ -1,0 +1,12 @@
+build/
+intermediate/
+logs/
+
+frontend/node_modules/
+frontend/dist/
+
+.vscode/
+compile_commands.json
+
+*.o
+*.out

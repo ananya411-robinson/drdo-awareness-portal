@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* Custom utility for the 'scrollbar-hide' class used in your Elite Tech section */
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
