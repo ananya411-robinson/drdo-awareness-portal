@@ -1,97 +1,89 @@
-# DRDO Awareness Portal — Internship Project
+# DRDO Awareness Portal (Internship Project)
 
-A full-stack web application built during my internship at **DRDO**. It promotes awareness of DRDO's work, divisions, and innovations. The project pairs a **React** frontend with a high-performance **C++20 backend** built on the **WFX web framework**, and includes security hardening and vulnerability testing.
+A full stack web application I built during my internship at DRDO. The site shares information about DRDO's divisions and innovations. The frontend is written in React and the backend in C++20 using the WFX web framework. I also ran security tests on the application.
 
-> Educational internship project. Not an official DRDO website.
+This is an educational project and not an official DRDO website.
 
----
+## Backend
 
-## Highlights
+* REST API in C++ on WFX, split into routes, middleware, services, models and utils
+* Token based login, logout and `me` endpoints. Protected routes check the `Authorization: Bearer <token>` header in a middleware
+* Middleware for CORS, request logging, error handling and security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`)
+* User management: list, search, create and delete
+* Dashboard and statistics endpoints, and paginated search
+* Health check endpoints
+* Test routes that return 200, 401, 500 or force a crash, used to check error handling
 
-- **C++ REST backend** on WFX, organised into routes, middleware, services, models, and utils.
-- **Token-based authentication** — login, logout, and `me` endpoints, plus a middleware that checks the `Authorization: Bearer <token>` header on protected routes.
-- **Security middleware** — CORS, request logging, centralised error handling, and security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
-- **User management API** — list, search, create, and delete users.
-- **Dashboard and stats APIs**, plus paginated search (`/api/search/<query>/<page>`).
-- **Health checks** — `/health` and `/api/system/ping`.
-- **Error-path testing routes** that deliberately return 200, 401, 500, or crash, to check that errors are handled gracefully.
-- **Security testing** with Nmap and Nikto, plus a manual assessment.
-- **React frontend** — Home, About, Divisions, Innovations, Login, Dashboard, Users, and 404 pages, and an AI assistant powered by Gemini.
+## Frontend
 
----
+React app with Home, About, Divisions, Innovations, Login, Dashboard, Users and 404 pages, plus a chat assistant that uses the Gemini API.
 
-## Technology Stack
+## Tech stack
 
 | Layer | Technology |
 |---|---|
-| Frontend | React, Vite, React Router, Tailwind CSS, JavaScript (ES6+) |
-| Backend | C++20, WFX Web Framework, JSON APIs, libcurl |
+| Frontend | React, Vite, React Router, Tailwind CSS |
+| Backend | C++20, WFX, libcurl |
 | Build | CMake |
-| Security testing | Nmap, Nikto, manual assessment |
-| Environment | Ubuntu Linux (backend), macOS (frontend), Git & GitHub |
-
----
+| Security testing | Nmap, Nikto, manual testing |
+| Development | Ubuntu (backend), macOS (frontend) |
 
 ## Architecture
 
 ```
-React frontend (Vite)
-        │  REST / JSON
-        ▼
+React frontend
+      |
+      | REST / JSON
+      v
 WFX C++ backend
-  ├── Middleware: CORS → Logger → Security headers → Auth (Bearer) → Error handler
-  ├── Routes:     auth, users, dashboard, stats, search, health
-  └── Services:   auth, health, HTTP client (libcurl)
-        │
-        ▼
-Business logic & data layer (mock data in this version)
+  middleware: CORS, logger, security headers, auth, error handler
+  routes:     auth, users, dashboard, stats, search, health
+  services:   auth, health, HTTP client
+      |
+      v
+Data layer (mock data in this version)
 ```
 
----
-
-## API Overview
+## API
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/login` | Log in and receive a token |
-| POST | `/api/auth/logout` | Invalidate the session |
-| GET | `/api/auth/me` | Current user (requires token) |
-| GET | `/api/dashboard`, `/api/dashboard/stats` | Dashboard data |
-| GET | `/api/stats` | Aggregate statistics |
+| POST | `/api/auth/login` | Log in and get a token |
+| POST | `/api/auth/logout` | Log out |
+| GET | `/api/auth/me` | Current user, needs a token |
+| GET | `/api/dashboard` | Dashboard data |
+| GET | `/api/dashboard/stats` | Dashboard statistics |
+| GET | `/api/stats` | Overall statistics |
 | GET | `/api/users` | List users |
 | GET | `/api/users/search/<query>` | Search users |
-| POST | `/api/users` | Create user |
-| POST | `/api/users/delete` | Delete user |
+| POST | `/api/users` | Create a user |
+| POST | `/api/users/delete` | Delete a user |
 | GET | `/api/search/<query>/<page>` | Paginated search |
-| GET | `/health`, `/api/system/ping` | Health checks |
+| GET | `/health` | Health check |
+| GET | `/api/system/ping` | Ping |
 
----
-
-## Folder Structure
+## Folder structure
 
 ```
 drdo-internship/
-├── frontend/          # React + Vite app
-│   └── src/ (pages, components, router, services, utils)
-├── src/               # C++ backend
-│   ├── api/           # auth, health, system endpoints
-│   ├── middleware/    # auth, cors, logger, error, security headers
-│   ├── routes/        # users, dashboard, search, stats, auth, test routes
-│   ├── services/      # auth, health, http_client
-│   ├── models/        # user model
-│   ├── utils/         # JSON, token, api_response helpers
+├── frontend/         React + Vite app
+├── src/              C++ backend
+│   ├── api/
+│   ├── middleware/
+│   ├── routes/
+│   ├── services/
+│   ├── models/
+│   ├── utils/
 │   └── main.cpp
-├── templates/         # WFX templates
-├── public/            # Static assets
-├── wfx.toml           # WFX configuration
-└── CMakeLists.txt     # Build configuration (C++20)
+├── templates/        WFX templates
+├── public/           static files
+├── wfx.toml          WFX configuration
+└── CMakeLists.txt
 ```
 
----
+## Build and run
 
-## Build and Run
-
-### Backend
+Backend:
 
 ```bash
 mkdir build && cd build
@@ -100,7 +92,7 @@ cmake --build .
 ./dr-web
 ```
 
-### Frontend
+Frontend:
 
 ```bash
 cd frontend
@@ -108,41 +100,26 @@ npm install
 npm run dev
 ```
 
-### Production build (frontend)
+Production build of the frontend:
 
 ```bash
 cd frontend
 npm run build
 ```
 
----
+## Security testing
 
-## Security Testing
+* Nmap for port and service discovery
+* Nikto for web server misconfigurations and known issues
+* Manual checks for input validation, endpoint access and configuration problems
 
-The application was tested with industry-standard tools to find potential vulnerabilities:
+## Next steps
 
-- **Nmap** — port and service discovery
-- **Nikto** — web server misconfiguration and known-vulnerability scan
-- **Manual testing** — input validation, endpoint verification, security misconfiguration checks, basic penetration testing
-
----
-
-## Future Enhancements
-
-- Replace mock data with a real database
-- Generate tokens with a cryptographically secure random source and add expiry
-- HTTPS with HSTS, plus rate limiting on the login endpoint
-- Automated unit and integration tests
-- Cybersecurity quiz and assessment modules
-
----
+* Replace mock data with a database
+* Generate tokens with a cryptographically secure random source and add expiry
+* HTTPS with HSTS, and rate limiting on login
+* Automated unit and integration tests
 
 ## Related
 
-- **[drdo-frontend](https://github.com/ananya411-robinson/drdo-frontend)** — standalone public showcase site, live at https://drdo-frontend-gold.vercel.app
-
----
-
-## Author
-
-[ananya411-robinson](https://github.com/ananya411-robinson)
+[drdo-frontend](https://github.com/ananya411-robinson/drdo-frontend) is the standalone public site, live at https://drdo-frontend-gold.vercel.app
