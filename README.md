@@ -65,7 +65,7 @@ Data layer (mock data in this version)
 ## Folder structure
 
 ```
-drdo-internship/
+drdo-awareness-portal/
 ├── frontend/         React + Vite app
 ├── src/              C++ backend
 │   ├── api/
@@ -122,4 +122,4 @@ npm run build
 
 ## Related
 
-[drdo-frontend](https://github.com/ananya411-robinson/drdo-frontend) is the standalone public site, live at https://drdo-frontend-gold.vercel.app
+[drdo-awareness-portal-frontend](https://github.com/ananya411-robinson/drdo-awareness-portal-frontend) is the standalone public site, live at https://drdo-frontend-gold.vercel.app
