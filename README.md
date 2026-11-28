@@ -1,96 +1,91 @@
-# DRDO Awareness Portal
+# DRDO Awareness Portal — Internship Project
 
-## Overview
+A full-stack web application built during my internship at **DRDO**. It promotes awareness of DRDO's work, divisions, and innovations. The project pairs a **React** frontend with a high-performance **C++20 backend** built on the **WFX web framework**, and includes security hardening and vulnerability testing.
 
-The DRDO  Awareness Portal is a full-stack web application developed to promote  awareness, education, and innovation practices. 
-The application combines a React-based frontend with a high-performance C++ backend built using the WFX Web Framework.
+> Educational internship project. Not an official DRDO website.
+
+---
+
+## Highlights
+
+- **C++ REST backend** on WFX, organised into routes, middleware, services, models, and utils.
+- **Token-based authentication** — login, logout, and `me` endpoints, plus a middleware that checks the `Authorization: Bearer <token>` header on protected routes.
+- **Security middleware** — CORS, request logging, centralised error handling, and security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
+- **User management API** — list, search, create, and delete users.
+- **Dashboard and stats APIs**, plus paginated search (`/api/search/<query>/<page>`).
+- **Health checks** — `/health` and `/api/system/ping`.
+- **Error-path testing routes** that deliberately return 200, 401, 500, or crash, to check that errors are handled gracefully.
+- **Security testing** with Nmap and Nikto, plus a manual assessment.
+- **React frontend** — Home, About, Divisions, Innovations, Login, Dashboard, Users, and 404 pages, and an AI assistant powered by Gemini.
 
 ---
 
 ## Technology Stack
 
-### Frontend
-
-- React.js
-- Vite
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-
-### Backend
-
-- C++
-- WFX Web Framework
-- JSON APIs
-- CMake Build System
-
-### Security Testing
-
-- Nmap
-- Nikito
-- Manual Security Assessment
-
-### Development Environment
-
-- Ubuntu Linux (Backend Development)
-- macOS (Frontend Development)
-- Git & GitHub
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite, React Router, Tailwind CSS, JavaScript (ES6+) |
+| Backend | C++20, WFX Web Framework, JSON APIs, libcurl |
+| Build | CMake |
+| Security testing | Nmap, Nikto, manual assessment |
+| Environment | Ubuntu Linux (backend), macOS (frontend), Git & GitHub |
 
 ---
 
-## Project Architecture
+## Architecture
 
-Frontend (React)
-↓
-REST API Communication
-↓
-WFX Backend (C++)
-↓
-Business Logic & Data Processing
+```
+React frontend (Vite)
+        │  REST / JSON
+        ▼
+WFX C++ backend
+  ├── Middleware: CORS → Logger → Security headers → Auth (Bearer) → Error handler
+  ├── Routes:     auth, users, dashboard, stats, search, health
+  └── Services:   auth, health, HTTP client (libcurl)
+        │
+        ▼
+Business logic & data layer (mock data in this version)
+```
 
 ---
 
-## Features
+## API Overview
 
-### User Interface
-
-- Modern responsive design
-- Interactive navigation
-- Mobile-friendly layout
-
-### Backend Services
-
-- REST API endpoints
-- JSON-based communication
-- Request handling and routing
-- Modular architecture
-
-### Security Features
-
-- Input validation
-- Route protection mechanisms
-- Security testing against common vulnerabilities
-- Secure API design practices
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/login` | Log in and receive a token |
+| POST | `/api/auth/logout` | Invalidate the session |
+| GET | `/api/auth/me` | Current user (requires token) |
+| GET | `/api/dashboard`, `/api/dashboard/stats` | Dashboard data |
+| GET | `/api/stats` | Aggregate statistics |
+| GET | `/api/users` | List users |
+| GET | `/api/users/search/<query>` | Search users |
+| POST | `/api/users` | Create user |
+| POST | `/api/users/delete` | Delete user |
+| GET | `/api/search/<query>/<page>` | Paginated search |
+| GET | `/health`, `/api/system/ping` | Health checks |
 
 ---
 
 ## Folder Structure
 
-dr-web/
-
-├── frontend/             # React frontend
-
-├── src/                  # Backend source files
-
-├── templates/            # WFX templates
-
-├── public/               # Static assets
-
-├── wfx.toml              # WFX configuration
-
-├── CMakeLists.txt        # Build configuration
-
-└── README.md
+```
+drdo-internship/
+├── frontend/          # React + Vite app
+│   └── src/ (pages, components, router, services, utils)
+├── src/               # C++ backend
+│   ├── api/           # auth, health, system endpoints
+│   ├── middleware/    # auth, cors, logger, error, security headers
+│   ├── routes/        # users, dashboard, search, stats, auth, test routes
+│   ├── services/      # auth, health, http_client
+│   ├── models/        # user model
+│   ├── utils/         # JSON, token, api_response helpers
+│   └── main.cpp
+├── templates/         # WFX templates
+├── public/            # Static assets
+├── wfx.toml           # WFX configuration
+└── CMakeLists.txt     # Build configuration (C++20)
+```
 
 ---
 
@@ -98,58 +93,56 @@ dr-web/
 
 ### Backend
 
-bash mkdir build cd build  cmake .. cmake --build .  ./dr-web 
+```bash
+mkdir build && cd build
+cmake ..
+cmake --build .
+./dr-web
+```
 
 ### Frontend
 
-bash cd frontend  npm install  npm run dev 
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-### Production Build
+### Production build (frontend)
 
-bash npm run build 
+```bash
+cd frontend
+npm run build
+```
 
 ---
 
 ## Security Testing
 
-The application was tested using industry-standard tools to identify potential vulnerabilities.
+The application was tested with industry-standard tools to find potential vulnerabilities:
 
-Tests performed include:
-
-- Input Validation Testing
-- Endpoint Verification
-- Security Misconfiguration Checks
-- Basic Penetration Testing
-
----
-
-## Project Outcomes
-
-- Successfully developed a full-stack cybersecurity awareness platform.
-- Implemented a React frontend integrated with a WFX backend.
-- Conducted security testing and validation.
-- Demonstrated secure software development practices.
-- Produced a deployable and maintainable web application.
+- **Nmap** — port and service discovery
+- **Nikto** — web server misconfiguration and known-vulnerability scan
+- **Manual testing** — input validation, endpoint verification, security misconfiguration checks, basic penetration testing
 
 ---
 
 ## Future Enhancements
 
-- User authentication and authorization.
-- Cybersecurity quiz and assessment modules.
-- Database integration.
-- Administrative dashboard.
-- Real-time threat intelligence feeds.
-- Analytics and reporting system.
+- Replace mock data with a real database
+- Generate tokens with a cryptographically secure random source and add expiry
+- HTTPS with HSTS, plus rate limiting on the login endpoint
+- Automated unit and integration tests
+- Cybersecurity quiz and assessment modules
+
+---
+
+## Related
+
+- **[drdo-frontend](https://github.com/ananya411-robinson/drdo-frontend)** — standalone public showcase site, live at https://drdo-frontend-gold.vercel.app
 
 ---
 
 ## Author
 
-Ananya Robinson
-
-Bachelor of Technology (IT)
-
-DRDO Project Submission
-
-2026
+[ananya411-robinson](https://github.com/ananya411-robinson)
